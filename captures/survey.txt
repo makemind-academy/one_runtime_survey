@@ -1,44 +1,115 @@
 what each sample ships, and what draws its screen
 
 sample                     servers   bundles   runtime_copy  mcp_server
-bench-instruments          1         1         0             ^2.1.1 
-board-over-serial          0         0         0             -
-booking-slots              1         1         0             ^2.1.1 
-call-review                0         1         0             -
-clinic-flow                1         1         0             ^2.1.1 
-closing-desk               0         1         0             -
-club-dues                  1         1         0             ^2.1.1 
-course-client              0         0         0             -
-course-server              0         0         0             ^2.1.1 
-course-ui                  0         1         0             -
-dashcam-boundary           1         1         0             ^2.1.1 
-deadline-board             1         1         0             ^2.1.1 
-declared-behaviour         0         1         0             -
-farm-log                   1         1         0             ^2.1.1 
-first-screen               1         0         0             ^2.1.1 
-grading-tool               1         1         0             ^2.1.1 
-greenhouse-independent     1         0         0             ^2.1.1 
-guarded-register           1         1         0             ^2.1.1 
-inherited-notebook         1         1         0             ^2.1.1 
-lcd-hmi                    2         0         0             ^2.1.1 
-line-report                0         1         0             -
-mcp-server-first           0         0         0             ^2.0.0 
-offline-orders             2         1         0             ^2.1.1 
-one-person-desk            1         1         0             ^2.1.1 
+bench_instruments          1         1         0             ^3.1.1 
+board_over_serial          0         0         0             -
+booking_slots              1         1         0             ^3.1.1 
+call_review                0         1         0             -
+clinic_flow                1         1         0             ^3.1.1 
+closing_desk               0         1         0             -
+club_dues                  1         1         0             ^3.1.1 
+course_client              0         0         0             -
+course_server              0         0         0             ^3.1.1 
+course_ui                  0         1         0             -
+dashcam_boundary           1         1         0             ^3.1.1 
+deadline_board             1         1         0             ^3.1.1 
+declared_behaviour         0         1         0             -
+farm_log                   1         1         0             ^3.1.1 
+first_screen               1         0         0             ^3.1.1 
+grading_tool               1         1         0             ^3.1.1 
+greenhouse_independent     1         0         0             ^3.1.1 
+guarded_register           1         1         0             ^3.1.1 
+inherited_notebook         1         1         0             ^3.1.1 
+lcd_hmi                    2         0         0             ^3.1.1 
+line_report                0         1         0             -
+mcp_server_first           0         0         0             ^3.1.1 
+offline_orders             2         1         0             ^3.1.1 
+one_person_desk            1         1         0             ^3.1.1 
 one-runtime-survey         0         0         0             -
-pick-path                  1         1         0             ^2.1.1 
-plant-assistant            2         0         0             ^2.1.1 
-pos-kiosk-kds              1         1         0             ^2.1.1 
-push-kitchen               1         1         0             ^2.1.1 
-retry-backoff              1         1         0             ^2.1.1 
-scale-and-label            1         1         0             ^2.1.1 
-served-screen              1         0         0             ^2.1.1 
-shift-handover             1         1         0             ^2.1.1 
-store-bundle               1         1         0             ^2.1.1 
-taxi-dashboard             1         0         0             ^2.1.1 
-two-shops                  1         1         0             ^2.1.1 
-waiting-line               1         1         0             ^2.1.1 
+pick_path                  1         1         0             ^3.1.1 
+plant_assistant            2         0         0             ^3.1.1 
+pos_kiosk_kds              1         1         0             ^3.1.1 
+push_kitchen               1         1         0             ^3.1.1 
+retry_backoff              1         1         0             ^3.1.1 
+scale_and_label            1         1         0             ^3.1.1 
+served_screen              1         0         0             ^3.1.1 
+shift_handover             1         1         0             ^3.1.1 
+store_bundle               1         1         0             ^3.1.1 
+taxi_dashboard             1         0         0             ^3.1.1 
+two_shops                  1         1         0             ^3.1.1 
+waiting_line               1         1         0             ^3.1.1 
 
 runtime copies inside the corpus: 0
 flutter apps inside the corpus: 0
 the screen is drawn by: AppPlayer (flutter_mcp_ui_runtime, published on pub.dev)
+
+what is behind each screen — the devices are not alike
+
+sample                     device     backing
+bench_instruments          c-sim      instruments/instruments.c 
+board_over_serial          hardware   serial_bridge/serial_bridge.c (real board over a serial port)
+booking_slots              dart       server process
+clinic_flow                dart       server process
+club_dues                  dart       server process
+course_server              dart       server process
+dashcam_boundary           dart       server process
+deadline_board             dart       server process
+farm_log                   dart       server process
+first_screen               dart       server process
+grading_tool               dart       server process
+greenhouse_independent     c-sim      greenhouse_bus/greenhouse_bus.c 
+guarded_register           dart       server process
+inherited_notebook         dart       server process
+lcd_hmi                    c-sim      panel_firmware/panel_firmware.c 
+mcp_server_first           dart       server process
+offline_orders             dart       server process
+one_person_desk            dart       server process
+pick_path                  dart       server process
+plant_assistant            dart       server process
+pos_kiosk_kds              c-sim      terminal_sim/terminal_sim.c 
+push_kitchen               dart       server process
+retry_backoff              dart       server process
+scale_and_label            dart       server process
+served_screen              dart       server process
+shift_handover             dart       server process
+store_bundle               dart       server process
+taxi_dashboard             c-sim      vehicle_bus/vehicle_bus.c 
+two_shops                  dart       server process
+waiting_line               dart       server process
+
+what the player drew, for every sample whose check opens AppPlayer
+
+sample                     captures
+bench_instruments          3
+board_over_serial          2
+booking_slots              2
+call_review                2
+clinic_flow                3
+closing_desk               4
+club_dues                  2
+course_ui                  9
+dashcam_boundary           2
+deadline_board             2
+declared_behaviour         2
+farm_log                   3
+first_screen               4
+grading_tool               2
+greenhouse_independent     4
+guarded_register           2
+inherited_notebook         2
+lcd_hmi                    3
+line_report                1
+offline_orders             3
+one_person_desk            2
+pick_path                  3
+plant_assistant            4
+pos_kiosk_kds              6
+push_kitchen               3
+retry_backoff              2
+scale_and_label            2
+served_screen              2
+shift_handover             3
+store_bundle               4
+taxi_dashboard             8
+two_shops                  2
+waiting_line               4

@@ -31,4 +31,39 @@ mkdir -p one-runtime-survey/captures
   echo "runtime copies inside the corpus: $(ls -d */vendor 2>/dev/null | wc -l | tr -d ' ')"
   echo "flutter apps inside the corpus: $(grep -l '^  flutter:' */*/pubspec.yaml 2>/dev/null | wc -l | tr -d ' ')"
   echo "the screen is drawn by: AppPlayer (flutter_mcp_ui_runtime, published on pub.dev)"
+
+  # One renderer means something only if what stands behind the screens differs.
+  # This reads code, not a bench: "hardware" is a sample whose C opens a serial
+  # port to a real board; no board has to be attached to run the survey.
+  echo ""
+  echo "what is behind each screen — the devices are not alike"
+  echo ""
+  printf "%-26s %-10s %s\n" sample device backing
+  for d in */; do
+    s=${d%/}
+    [ "$s" = "tools" ] && continue
+    if grep -rqs --include='*.c' cfmakeraw "$s"; then
+      kind="hardware"; note="$(cd "$s" && grep -rls --include='*.c' cfmakeraw . | sed 's#^\./##' | tr '\n' ' ')(real board over a serial port)"
+    elif ls "$s"/*/*.c >/dev/null 2>&1; then
+      kind="c-sim"; note="$(cd "$s" && ls */*.c | tr '\n' ' ')"
+    elif grep -qs '^  mcp_server:' "$s"/*/pubspec.yaml "$s"/pubspec.yaml; then
+      kind="dart"; note="server process"
+    else
+      continue
+    fi
+    printf "%-26s %-10s %s\n" "$s" "$kind" "$note"
+  done
+
+  # A sample whose check opens AppPlayer keeps the pixels the player drew; a
+  # screen that was written but never drawn leaves nothing here.
+  echo ""
+  echo "what the player drew, for every sample whose check opens AppPlayer"
+  echo ""
+  printf "%-26s %s\n" sample captures
+  for d in */; do
+    s=${d%/}
+    [ "$s" = "tools" ] && continue
+    grep -qsE 'from appplayer|appplayer\.py|APPPLAYER_APP' "$s"/verify.sh "$s"/verify.py || continue
+    printf "%-26s %s\n" "$s" "$(ls "$s"/captures/*.png 2>/dev/null | wc -l | tr -d ' ')"
+  done
 } | tee -a "$OUT"
